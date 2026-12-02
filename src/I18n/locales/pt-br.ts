@@ -31,6 +31,7 @@ export default {
     "Previous": "Anterior",
     "Next": "Próximo",
     "Versions": "Versões",
+    "Create a combined PDF with offline transcription and timestamped screenshots. Export a complete MP3, optionally split the audio into timed parts, and manage recordings through the queue and history.": "Crie um PDF com transcrição offline e capturas de tela com marcações de tempo. Exporte um MP3 completo, divida opcionalmente o áudio em partes de duração definida e gerencie as gravações pela fila e pelo histórico.",
     "Loading preview": "Carregando prévia",
     "Could not load this preview.": "Não foi possível carregar esta prévia.",
     "Select mods to install. Jada extracts their files and places them in the game folders.": "Selecione os mods para instalar. O Jada extrai os arquivos e os coloca nas pastas do jogo.",

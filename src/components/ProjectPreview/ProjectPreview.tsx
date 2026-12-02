@@ -13,6 +13,16 @@ type Media = { src: string; poster?: string };
 type Preview = { media: Media[]; versions: (Release | string | null)[] };
 
 const previews: Record<string, Preview> = {
+  AudioSlice: {
+    media: [{ src: "/projects/audioslice/audioslice-demo.mp4", poster: "/projects/audioslice/audioslice-poster.webp" }],
+    versions: [
+      {
+        version: "1.0.0",
+        date: "2026-12-01",
+        note: "Create a combined PDF with offline transcription and timestamped screenshots. Export a complete MP3, optionally split the audio into timed parts, and manage recordings through the queue and history.",
+      },
+    ],
+  },
   "Jada-Mod-Manager": {
     media: [
       { src: "/projects/jada/jada.webp" },

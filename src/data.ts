@@ -18,6 +18,22 @@ const echoDeck = {
   github: "https://github.com/GuilhermeSchuch/MP3-Player",
 };
 
+const audioSlice = {
+  id: 8,
+  title: "AudioSlice",
+  url: "AudioSlice",
+  tags: "Software",
+  image: "/cards/audioslice.webp",
+  techs: [
+    {name: "Electron", icon: "fa-square-js", color: "#9FEAF9", link: "https://www.electronjs.org"},
+    {name: "React", icon: "fa-react", color: "#58C4DC", link: "https://react.dev"},
+    {name: "TypeScript", icon: "", color: "#3178C6", link: "https://www.typescriptlang.org"},
+    {name: "FFmpeg", icon: "", color: "#007808", link: "https://ffmpeg.org"},
+    {name: "whisper.cpp", icon: "", color: "#e2a3ea", link: "https://github.com/ggml-org/whisper.cpp"},
+  ],
+  github: null,
+};
+
 const projects = [
   {
     id: 1,
@@ -109,6 +125,20 @@ const projects = [
       keywords: "EchoDeck, MP3 player, Windows, playlists, lyrics, Discord Rich Presence",
     },
     features: ["Saved playlists", "Synced lyrics", "Per-song volume", "Discord Rich Presence"],
+  },
+  {
+    ...audioSlice,
+    metaTags: {
+      title: "AudioSlice",
+      description: "Turn local recordings into a PDF with transcribed speech and timestamped screenshots. Export a complete MP3, or split the audio into shorter parts.",
+      keywords: "AudioSlice, local transcription, recordings, PDF report, screenshots, MP3, offline",
+    },
+    features: [
+      "Offline transcription",
+      "Combined transcript and screenshot PDF",
+      "Complete MP3 export and optional audio splitting",
+      "Recording queue and export history",
+    ],
   },
 ]
 
@@ -206,6 +236,20 @@ const projectsBR = [
       keywords: "EchoDeck, reprodutor de MP3, Windows, playlists, letras, Discord Rich Presence",
     },
     features: ["Playlists salvas", "Letras sincronizadas", "Volume por faixa", "Integração com o Discord"],
+  },
+  {
+    ...audioSlice,
+    metaTags: {
+      title: "AudioSlice",
+      description: "Transforme gravações locais em um PDF com a transcrição e capturas de tela com marcações de tempo. Exporte um MP3 completo ou divida o áudio em partes menores.",
+      keywords: "AudioSlice, transcrição local, gravações, relatório PDF, capturas de tela, MP3, offline",
+    },
+    features: [
+      "Transcrição offline",
+      "PDF com transcrição e capturas de tela",
+      "Exportação de MP3 completo e divisão opcional do áudio",
+      "Fila de gravações e histórico de exportações",
+    ],
   },
 ];
 
