@@ -1,124 +1,81 @@
-// CSS
 import "./Header.css";
-
-// Hooks
+import MailOutlineIcon from "@mui/icons-material/MailOutline";
+import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
-import { motion } from "framer-motion";
-
-interface Section {
-  id: string,
-  name: string;
-  offset: number;
-  type: string;
-}
+const sections = [
+  { id: "my-projects", name: "My projects" },
+  { id: "worked-with", name: "Worked with" },
+];
 
 const Header = () => {
   const { t } = useTranslation();
-
-  const [active, setActive] = useState<string | null>(null);
-
-  const menus = [
-    {id: "my-career", name: t("My career"), offset: 70, type: "internal"},
-    {id: "my-projects", name: t("My projects"), offset: 50, type: "internal"},
-    {id: "blog", name: "Blog", offset: 0, type: "external"}
-  ];
-
+  const [active, setActive] = useState<string>();
   const navigate = useNavigate();
-
-  const handleScroll = (section: Section) => {
-    if(section.type === "internal") {
-      if(window.location.pathname !== "/") {
-        navigate("/");
-        
-        setTimeout(() => scrollToSection(section), 100);
-      }
-      else {
-        scrollToSection(section);
-      }
-    }
-    else if (section.type === "external") {
-      setActive(section.id);
-      navigate(`/${section.id}`);
-      window.scrollTo(0, 0);
-    }
-  };
-
-  const scrollToSection = (section: Section) => {
-    const sectionElement = document.getElementById(section.id);
-  
-    if(sectionElement) {
-      const elementPosition = sectionElement.getBoundingClientRect().top + window.scrollY;
-      const offsetPosition = elementPosition - section.offset;
-  
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-    }
-  };
-
-  const handleClick = (section: Section) => {    
-    handleScroll(section);
-  };
+  const [scrolled, setScrolled] = useState(false);
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    const handleAutoScroll = () => {
-      // console.log("active", active);
-      
-      let currentSection = null;
-
-      for(const section of menus) {
-        const sectionElement = document.getElementById(section.id);
-
-        if(sectionElement) {
-          const rect = sectionElement.getBoundingClientRect();
-
-          if(rect.top <= window.innerHeight / 2 && rect.bottom >= window.innerHeight / 2) {
-            currentSection = section.id;
-            break;
-          }
-        }
-      }
-      setActive(currentSection);
+    const updateActive = () => {
+      setScrolled(window.scrollY > 24);
+      const marker = Math.min(220, window.innerHeight / 3);
+      const current = sections.find(({ id }) => {
+        const rect = document.getElementById(id)?.getBoundingClientRect();
+        return rect && rect.top <= marker && rect.bottom >= marker;
+      });
+      const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+      setActive(atBottom && window.scrollY > 0 ? "contact" : current?.id);
     };
 
-    window.addEventListener("scroll", handleAutoScroll);
-    handleAutoScroll();
-
+    if (pathname === "/" && hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    }
+    updateActive();
+    window.addEventListener("scroll", updateActive);
+    window.addEventListener("resize", updateActive);
     return () => {
-      window.removeEventListener("scroll", handleAutoScroll);
+      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("resize", updateActive);
     };
-  }, [menus]);
+  }, [pathname, hash]);
+
+  const goToSection = (id: string) => {
+    if (pathname !== "/") {
+      navigate({ pathname: "/", hash: id });
+      return;
+    }
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.getElementById(id)?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+  };
 
   return (
-    <header className="header-container">
-      <ul>
-        {menus.map((section) => (
-          <li key={section.id}>
-            <motion.button
-              onClick={() => handleClick(section)}
-              className="cleared-button"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 300 }}              
-            >
-              { section.name }
-            </motion.button>
-            
-            {active === section.id && (
-              <motion.div
-                className="active-header-button"
-                initial={{ opacity: 0, width: 0 }}
-                animate={{ opacity: 1, width: "100%" }}
-                transition={{ duration: 0.3 }}
-              />
-            )}
-          </li>
+    <header className="header-container" data-scrolled={scrolled}>
+      <nav>
+        <button className="wordmark" onClick={() => goToSection("home")} aria-label="Guilherme Schuch">
+          GS<span>.</span>
+        </button>
+        {sections.map(({ id, name }) => (
+          <button
+            key={id}
+            type="button"
+            aria-current={active === id ? "location" : undefined}
+            onClick={() => goToSection(id)}
+          >
+            {t(name)}
+          </button>
         ))}
-      </ul>
+        <button
+          className="nav-contact"
+          aria-label={t("Get in touch")}
+          aria-current={active === "contact" ? "location" : undefined}
+          onClick={() => goToSection("contact")}
+        >
+          <span>{t("Get in touch")}</span> <ArrowOutwardIcon fontSize="small" />
+          <MailOutlineIcon className="contact-icon" fontSize="small" />
+        </button>
+      </nav>
     </header>
   );
 };

@@ -1,36 +1,34 @@
-// CSS
 import "./Home.css";
-
-// Hooks
-import { useRef, useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import ProjectPreview from "../../components/ProjectPreview/ProjectPreview";
 import { useTranslation } from "react-i18next";
-
-// Icons
-import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
-import BusinessIcon from '@mui/icons-material/Business';
-
-import ReactTypingEffect from "react-typing-effect";
 import { Helmet } from "react-helmet-async";
-
-// Components
-import {
-  Career,
-  ProjectCard,
-  Footer,
-} from "@components/index";
-
-// Data
+import ReactTypingEffect from "react-typing-effect";
+import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
+import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
+import { ProjectCard, Footer } from "@components/index";
+import ProjectPreview from "@components/ProjectPreview/ProjectPreview";
 import { projects, companies } from "../../data";
+import Artwork from "./Artwork";
+import SocialLinks from "./SocialLinks";
+
+const platforms = ["All", "Desktop", "Mobile", "Web"];
 
 const Home = () => {
   const { i18n, t } = useTranslation();
-
   const { title } = useParams();
   const location = useLocation();
   const navigate = useNavigate();
   const selectedProject = projects.find(project => project.url === title);
+  const [platform, setPlatform] = useState("All");
+  const visibleProjects = projects.filter(project =>
+    platform === "All" || project.platforms.includes(platform)
+  );
+  const projectsRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    i18n.changeLanguage(navigator.language);
+  }, [i18n]);
 
   const closePreview = () => {
     if (location.state?.fromProjectCard) {
@@ -40,104 +38,82 @@ const Home = () => {
       projectsRef.current?.scrollIntoView();
     }
   };
-  const [selectedLanguage, setSelectedLanguage] = useState(navigator.language);
-
-  const projectsRef = useRef<HTMLDivElement | null>(null);
-  const topSiteRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    i18n.changeLanguage(navigator.language);
-  }, [])
 
   const scrollToProjects = () => {
-    projectsRef.current?.scrollIntoView({ behavior: "smooth" });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    projectsRef.current?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
   };
 
   if (title && !selectedProject) return <div className="not-found-container">Project not found</div>;
 
   return (
-    <>
+    <div id="home" className="portfolio">
       <Helmet>
-        <title>Guilherme Schuch</title>        
+        <title>Guilherme Schuch</title>
         <meta name="keywords" content="Guilherme Schuch, Schuch, Developer, Dev, Jada" />
       </Helmet>
+      <main>
+        <section className="hero" aria-labelledby="name">
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <p className="hero-role">{t("Software Engineer")}</p>
+              <h1 id="name">Guilherme <span>Schuch</span><b>.</b></h1>
+              <p className="hero-tagline" aria-label={t("Always creating stuff.")}>
+                <span aria-hidden="true">
+                  <ReactTypingEffect text={t("Always creating stuff.")} typingDelay={350} speed={75} eraseDelay={5000} />
+                </span>
+              </p>
+              <SocialLinks />
+            </div>
+            <Artwork />
+          </div>
+          <button type="button" className="see-projects" onClick={scrollToProjects}>
+            {t("See projects")} <ArrowDownwardIcon fontSize="small" />
+          </button>
+        </section>
 
-      <div className="main-container" ref={topSiteRef}>
-        <div className="top-site-container">
-          <div className="top-site-introduction">
-            <h1 className="h1 primary-text-color">{ t("Hi, I'm Guilherme Schuch") }</h1>
-            <h2 className="primary-text-color">
-              <span>{ t("I like to ") }</span>
-              <ReactTypingEffect
-                text={selectedLanguage === "pt-BR" ? ["criar coisas.", "dar vida às ideias."] : ["create stuff.", "bring ideas to life."]}                
-                typingDelay={1000}
-                displayTextRenderer={(text: string) => (
-                  <span className="secundary-text-color">
-                    {text.split("").map((char, index) => (
-                      <span key={index}>{char}</span>
-                    ))}
-                  </span>
-                )}
-              />
-            </h2>
+        <section id="my-projects" className="projects" ref={projectsRef} aria-labelledby="projects-title">
+          <div className="projects-heading">
+            <h2 id="projects-title">{t("My projects")}</h2>
+            <div className="project-filters" role="group" aria-label={t("Filter by platform")}>
+              {platforms.map(option => (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={platform === option}
+                  onClick={() => setPlatform(option)}
+                >
+                  {t(option)}
+                </button>
+              ))}
+            </div>
           </div>
-
-          <div className="top-site-image-container"></div>
-
-          <div className="top-site-see-projects-button">
-            <button className="cleared-button" onClick={scrollToProjects}>
-              <span>{ t("See projects") }</span>
-              <KeyboardArrowDownIcon fontSize="large" />
-            </button>
-          </div>
-        </div>
-
-        <div id="worked-with" className="worked-with-container">
-          <div className="worked-with-title-container">
-            <h1 className="h1 primary-text-color">{ t("Worked with") }</h1>
-          </div>
-          <div className="worked-with-content">
-            {companies.map(company => (
-              <a key={company.id} className="company-card no-underline" href={company.link} target="_blank" rel="noopener noreferrer">
-                {company.image ? (
-                  <img src={company.image} alt={company.name} />
-                ) : (
-                  <BusinessIcon fontSize="large" />
-                )}
-                <h3>{company.name}</h3>
-              </a>
-            ))}
-          </div>
-        </div>
-
-        <div id="my-career" className="my-career-container">
-          <div className="my-career-title-container">
-            <h1 className="h1 primary-text-color">{ t("My career") }</h1>
-          </div>
-          <div className="my-career-content-container">
-            <Career />
-          </div>
-        </div>
-        
-        <div id="my-projects" className="my-projects-container" ref={projectsRef}>
-          <div className="my-projects-title-container">
-            <h1 className="h1 primary-text-color">{ t("My projects") }</h1>
-          </div>
-
-          <div className="my-projects-content">
-            {projects.map((project) => (
+          <div className="project-grid" aria-live="polite">
+            {visibleProjects.map(project => (
               <ProjectCard key={project.id} data={project} />
             ))}
           </div>
-        </div>
+        </section>
+
+        <section id="worked-with" className="companies" aria-labelledby="companies-title">
+          <h2 id="companies-title">{t("Worked with")}</h2>
+          <div className="company-list">
+            {companies.map(company => (
+              <a key={company.id} href={company.link} target="_blank" rel="noopener noreferrer">
+                <img src={company.image} alt="" />
+                {company.name}
+                <ArrowOutwardIcon fontSize="small" />
+              </a>
+            ))}
+          </div>
+        </section>
 
         {selectedProject && (
           <ProjectPreview key={selectedProject.id} project={selectedProject} onClose={closePreview} />
         )}
-
-        <Footer ref={topSiteRef} />
-      </div>
-    </>
+      </main>
+      <Footer />
+    </div>
   );
 };
 

@@ -1,44 +1,82 @@
 .header-container {
-  position: fixed;  
-  top: 0;
-  left: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  position: fixed;
+  inset: 0 0 auto;
   z-index: 10;
-  width: 100%;
-  padding: 30px;
-  background-color: rgba(13, 13, 13, .8);
-  backdrop-filter: blur(5px);
+  transition: background .25s;
 }
 
-.header-container ul {
-  list-style: none;
+.header-container[data-scrolled="true"] {
+  background: #0d0d0def;
+  backdrop-filter: blur(16px);
+}
+
+.header-container nav {
   display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 100px;
+  margin: auto;
+  width: min(86%, 1260px);
+  height: 88px;
+  gap: clamp(24px, 3.6vw, 56px);
 }
 
-.header-container ul li button {
-  color: aliceblue;
-  font-family: "JetBrains Mono", sans-serif;
-  font-size: 18px;
+.header-container button {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: 0;
   cursor: pointer;
+  font: inherit;
+  font-size: .875rem;
+  color: #cbc8d1;
+  padding: 12px 0;
+  transition: color .2s;
 }
 
-.active-header-button {
-  background-color: #904BBE;
-  margin-top: 10px;
-  height: 3px;
+.header-container button:hover,
+.header-container button[aria-current],
+.header-container .wordmark span {
+  color: #c78aff;
 }
 
-@media only screen and (max-width: 750px) {
-  .header-container ul {
-    gap: 50px;
-  }
+.header-container .wordmark {
+  margin-right: auto;
+  font: 800 1.9rem/1 "JetBrains Mono", monospace;
+  letter-spacing: -.1em;
+  color: #fff;
+}
 
-  .header-container ul li button {
-    font-size: 16px;
-  }
+.header-container .nav-contact {
+  color: white;
+  border: 1px solid #a972d299;
+  gap: 12px;
+  padding: 11px 17px;
+  border-radius: 8px;
+}
+
+.header-container .nav-contact svg { color: #c589ff; }
+.header-container .nav-contact .contact-icon { display: none; }
+.header-container .nav-contact:hover { background-color: #ac76ee19; }
+
+.header-container button:focus-visible,
+.portfolio :is(button, a):focus-visible {
+  outline: 2px solid #c28bea;
+  outline-offset: 4px;
+}
+
+@media (max-width: 740px) {
+  .header-container nav { width: 90%; height: 70px; gap: 5vw; }
+  .header-container .wordmark { font-size: 1.6rem; }
+  .header-container button { font-size: clamp(.69rem, 2.8vw, .84rem); }
+  .header-container .nav-contact { padding: 8px; gap: 0; }
+  .header-container .nav-contact svg { display: none; }
+}
+
+@media (max-width: 520px) {
+  .header-container .nav-contact { font-size: 0; border: 0; padding: 10px 0; }
+  .header-container .nav-contact span { display: none; }
+  .header-container .nav-contact .contact-icon { display: block; }
+}
+
+@media (max-height: 640px) {
+  .header-container nav { height: 60px; }
 }

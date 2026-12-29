@@ -1,30 +1,25 @@
 export default {
   translations: {
     // Header
-    "My career": "Minha carreira",
     "My projects": "Meus projetos",
 
     // Home
-    "Hi, I'm Guilherme Schuch": "Olá, me chamo Guilherme Schuch",
-    "I like to ": "Eu gosto de ",
+    "Software Engineer": "Engenheiro de software",
+    "Get in touch": "Contato",
+    "Always creating stuff.": "Sempre criando coisas.",
     "See projects": "Ver projetos",
     "Worked with": "Trabalhei com",
 
-    // Career
-    "13y": "13a",
-    "Started learning code": "Comecei a estudar programação",
-    "15y": "15a",
-    "Started technical course in Computer Science": "Comecei curso técnico de informática",
-    "17y": "17a",
-    "Completed technical course in Computer Science": "Completei curso técnico de informática",
-    "18y": "18a",
-    "First job as dev": "Primeiro emprego como desenvolvedor",
-    "Started bachelor's in Information Systems": "Comecei bacharelado em Sistemas de Informação",
-    "19y": "19a",
-    "First remote job": "Primeiro emprego remoto",
-
     // Projects
-    "See more": "Ver mais",
+    "Filter by platform": "Filtrar por plataforma",
+    "All": "Todos",
+    "Mobile": "Celular",
+    "Install and remove mods across your game library.": "Instale e remova mods nos jogos da sua biblioteca.",
+    "Keep logins in an encrypted vault and read backups on Android.": "Guarde senhas em um cofre criptografado e consulte backups no Android.",
+    "Find games by tag or developer and get AI recommendations.": "Encontre jogos por categoria ou desenvolvedor e receba sugestões de IA.",
+    "Play local MP3s and build playlists on Android without ads.": "Ouça MP3s locais e crie playlists no Android sem anúncios.",
+    "Follow synced lyrics and share what’s playing on Discord.": "Acompanhe letras sincronizadas e mostre no Discord o que está ouvindo.",
+    "Turn recordings into PDFs with transcripts and screenshots.": "Crie PDFs com transcrições e capturas de tela das gravações.",
     "Features": "Recursos",
     "Techs": "Criado com",
     "Close": "Fechar",
@@ -93,13 +88,6 @@ export default {
     "Violet Player is an ad-free MP3 player built for people who just want to listen to their music without an ad popping up. The user should choose a folder from their device, and the app will scan all .mp3 files using the format: Band - Song.mp3.": "Violet Player é um reprodutor de MP3 sem anúncios, criado para quem deseja apenas ouvir suas músicas sem interrupções publicitárias. O usuário seleciona uma pasta do dispositivo, e o aplicativo escaneia todos os arquivos .mp3 que seguem o formato: Banda - Música.mp3.",
     "From there, it automatically identifies the artist and song title, builds your music library, and creates band playlists when an artist has more than one track. You can also create, rename, manage, and customize your own playlists anytime.": "A partir daí, o sistema identifica automaticamente o artista e o título da música, monta sua biblioteca musical e cria playlists da banda quando um artista possui mais de uma faixa. Você também pode criar, renomear, gerenciar e personalizar suas próprias playlists a qualquer momento.",
 
-    // Blog
-    "Discover": "Explore",
-    "All posts": "Todos",
-    "Tech": "Tecnologia",
-    "Games": "Jogos",
-    "No post was found.": "Nenhum post encontrado.",
-
     // Footer
     "To the top": "Para o topo",
     "About me": "Sobre mim",
@@ -107,11 +95,5 @@ export default {
     "Social": "Redes",
     "Useful Links": "Links úteis",
     "My best project": "Meu melhor projeto",
-    "My Blog": "Meu Blog",
-
-    // Post
-    "Post not found": "Post não encontrado",
-    "Posted on": "Postado em",
-    "by": "por",
   }
 }
